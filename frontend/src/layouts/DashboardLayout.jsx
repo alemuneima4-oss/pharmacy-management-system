@@ -12,6 +12,7 @@ import {
   Users,
   Settings,
   LogOut,
+  Bell,
 } from 'lucide-react'
 
 function DashboardLayout() {
@@ -31,6 +32,7 @@ function DashboardLayout() {
     { name: 'Returns', path: '/returns', icon: RotateCcw, roles: ['Admin', 'Cashier'] },
     { name: 'Reports', path: '/reports', icon: BarChart3, roles: ['Admin'] },
     { name: 'Employees', path: '/employees', icon: Users, roles: ['Admin'] },
+    { name: 'Notifications', path: '/notifications', icon: Bell, roles: ['Admin', 'Pharmacist'] },
     { name: 'Settings', path: '/settings', icon: Settings, roles: ['Admin'] },
   ]
 

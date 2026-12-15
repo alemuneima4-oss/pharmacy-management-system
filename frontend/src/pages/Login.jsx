@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 
 function Login() {
   const navigate = useNavigate()
+
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -29,14 +30,11 @@ function Login() {
 
       api.defaults.headers.common.Authorization = `Bearer ${token}`
 
-      console.log('Login successful:', user)
-
       if (user.mustChangePassword) {
-  setError('You must change your password.')
-} else {
-  navigate('/dashboard')
-}
-
+        navigate('/change-password', { replace: true })
+      } else {
+        navigate('/dashboard', { replace: true })
+      }
     } catch (error) {
       setError(
         error.response?.data?.message ||
